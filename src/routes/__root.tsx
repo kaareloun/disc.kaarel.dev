@@ -10,9 +10,11 @@ import { MotionConfig } from "motion/react";
 import { DefaultCatchBoundary } from "~/components/DefaultCatchBoundary";
 import { NotFound } from "~/components/NotFound";
 import { ThemeProvider, useTheme } from "~/components/ui/theme-provider";
-import { soroiTelemetryScripts } from "~/lib/soroi-telemetry";
+import { startSoroiTelemetry } from "~/lib/soroi-telemetry";
 import { getTheme } from "~/serverFunctions/theme";
 import appCss from "~/styles/app.css?url";
+
+startSoroiTelemetry();
 
 const HOST = "https://disc.kaarel.dev";
 const DESCRIPTION =
@@ -60,7 +62,6 @@ export const Route = createRootRoute({
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/site.webmanifest" },
     ],
-    scripts: soroiTelemetryScripts(),
   }),
   beforeLoad: async () => {
     const theme = await getTheme();
